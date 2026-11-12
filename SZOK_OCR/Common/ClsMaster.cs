@@ -1069,15 +1069,16 @@ namespace SZOK_OCR.Common
                 {
                     conn.Open();
 
+                    // 抹消テーブルのCSV作成日を更新するSQL文（更新年月日は抹消年月日のため、更新年月日は上書きしない：2026/11/12）
                     string sql = "UPDATE 抹消 SET " +
-                        "抹消CSV作成日 = @CsvCreationDate, 更新年月日 = @UpDate " +
+                        "抹消CSV作成日 = @CsvCreationDate " +
                         "WHERE ID = @ID";
 
                     using (SqlCommand com = new SqlCommand(sql, conn))
                     {
                         com.Parameters.AddWithValue("@ID", id);
                         com.Parameters.AddWithValue("@CsvCreationDate", System.DateTime.Now.ToString("yyyyMMdd HH:mm:ss"));
-                        com.Parameters.AddWithValue("@UpDate", System.DateTime.Now.ToString());
+                        //com.Parameters.AddWithValue("@UpDate", System.DateTime.Now.ToString()); // 更新年月日は抹消年月日のため、上書きしない：2026/11/12
                         com.ExecuteNonQuery();
                     }
                 }
