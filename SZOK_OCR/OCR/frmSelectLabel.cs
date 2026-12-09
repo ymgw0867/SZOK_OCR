@@ -127,6 +127,13 @@ namespace SZOK_OCR.OCR
             ClsMaster master = new ClsMaster(Properties.Settings.Default.sServerName, Properties.Settings.Default.sLogin, Properties.Settings.Default.sPass, Properties.Settings.Default.sDatabase);
             var labelCounts = master.LabelCount();
 
+            // 2026/12/09
+            if (labelCounts.Count() == 0)
+            {
+                // データがなければ終了
+                return;
+            }
+
             dg.Rows.Add(labelCounts.Count());
             int iX = 0;
 
